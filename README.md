@@ -26,7 +26,8 @@ Android-Schnittstellen.*
 ## Features
 
 - **Edge handle**: tap or swipe from either screen edge to open the panel;
-  swipe back to close. Visual design matches BlackBerry's original handle.
+  swipe back to close. Visual design matches BlackBerry's original handle;
+  its width is adjustable (Settings → Position & appearance → Handle width).
 - **Multiple, reorderable tabs**: any number of Widget and Shortcuts tabs,
   each independently named/iconed, each with its own "close on tap" setting.
 - **Calendar**: next 7 days, grouped by day, tap opens the event, floating

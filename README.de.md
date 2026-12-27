@@ -21,7 +21,8 @@ Aufgaben).
 
 - **Rand-Griff**: Tippen oder Wischen von einem der beiden Bildschirmränder
   öffnet die Leiste; Zurückwischen schließt sie. Das Aussehen entspricht
-  BlackBerrys Original-Griff.
+  BlackBerrys Original-Griff; die Breite ist einstellbar (Einstellungen →
+  Position & Aussehen → Griffbreite).
 - **Mehrere, umsortierbare Tabs**: beliebig viele Widget- und
   Verknüpfungs-Tabs, jeder unabhängig benannt/mit Symbol, jeder mit eigener
   Einstellung „beim Tippen schließen".
