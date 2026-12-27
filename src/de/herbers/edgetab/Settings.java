@@ -27,6 +27,7 @@ public final class Settings {
     private static final String K_EDGE_RIGHT   = "edge_right";      // Seite
     private static final String K_HANDLE_HEIGHT= "handle_height";   // Griffhoehe in dp
     private static final String K_HANDLE_POS    = "handle_pos";      // -100..100 (vertikal)
+    private static final String K_HANDLE_WIDTH  = "handle_width";    // sichtbare Griffbreite in dp / visible handle width in dp
     private static final String K_PANEL_WIDTH   = "panel_width";     // Panelbreite in dp
     private static final String K_TRANSPARENCY  = "transparency";    // 0..100
     private static final String K_ICON_SIZE     = "icon_size";       // Registerkarten-Icons, dp
@@ -100,6 +101,12 @@ public final class Settings {
     // ---- Griffhoehe (dp) ----  Standard 160, Bereich ~80..320
     public static int handleHeight(Context c) { return p(c).getInt(K_HANDLE_HEIGHT, 160); }
     public static void setHandleHeight(Context c, int dp) { p(c).edit().putInt(K_HANDLE_HEIGHT, clamp(dp,80,320)).apply(); }
+
+    // ---- Griffbreite (dp) ----  Standard 14 (bisherige feste Breite), Bereich 4..48
+    // ---- Handle width (dp) ----  default 14 (former fixed width), range 4..48
+    public static final int HANDLE_WIDTH_DEFAULT = 14;
+    public static int handleWidth(Context c) { return clamp(p(c).getInt(K_HANDLE_WIDTH, HANDLE_WIDTH_DEFAULT), 4, 48); }
+    public static void setHandleWidth(Context c, int dp) { p(c).edit().putInt(K_HANDLE_WIDTH, clamp(dp,4,48)).apply(); }
 
     // ---- vertikale Position (-100 oben .. 0 Mitte .. 100 unten) ----
     public static int handlePos(Context c) { return p(c).getInt(K_HANDLE_POS, 0); }

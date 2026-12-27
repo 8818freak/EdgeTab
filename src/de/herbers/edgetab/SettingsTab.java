@@ -301,6 +301,10 @@ public class SettingsTab {
                 v -> { Settings.setHandlePos(ctx, v); softRefresh(); });
         slider(root, ctx.getString(R.string.slider_handle_length), 80, 320, Settings.handleHeight(ctx), fs, false,
                 v -> { Settings.setHandleHeight(ctx, v); softRefresh(); });
+        // Griffbreite: sichtbare Breite, Griff wird sofort neu gezeichnet.
+        // Handle width: visible width, the handle is redrawn immediately.
+        slider(root, ctx.getString(R.string.slider_handle_width), 4, 48, Settings.handleWidth(ctx), fs, false,
+                v -> { Settings.setHandleWidth(ctx, v); softRefresh(); });
         slider(root, ctx.getString(R.string.slider_panel_width), 220, 420, Settings.panelWidth(ctx), fs, true,
                 v -> Settings.setPanelWidth(ctx, v));
         slider(root, ctx.getString(R.string.slider_transparency), 0, 90, Settings.transparency(ctx), fs, true,

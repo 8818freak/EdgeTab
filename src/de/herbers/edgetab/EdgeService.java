@@ -110,8 +110,12 @@ public class EdgeService extends Service {
         boolean right = Settings.edgeRight(this);
         handleView = buildHandleShape(right);
 
+        // Fensterbreite = Beruehrflaeche: nie schmaler als die bisherige feste
+        // Breite (14 dp), auch wenn der sichtbare Griff schmaler eingestellt ist.
+        // Window width = touch area: never narrower than the former fixed
+        // width (14 dp), even if the visible handle is set narrower.
         WindowManager.LayoutParams lp = new WindowManager.LayoutParams(
-                dp(14), dp(Settings.handleHeight(this)),
+                dp(handleTouchWidth()), dp(Settings.handleHeight(this)),
                 WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
                 PixelFormat.TRANSLUCENT);
@@ -146,15 +150,26 @@ public class EdgeService extends Service {
      * Schattensaum zur Bildschirmmitte, gezeichnet fuer den rechten Rand -
      * fuer links wird das ganze Stueck per setScaleX gespiegelt.
      */
+    /** Beruehrbare Breite in dp: sichtbare Breite, mindestens 14 dp.
+     *  Touchable width in dp: visible width, at least 14 dp. */
+    private int handleTouchWidth() {
+        return Math.max(Settings.handleWidth(this), Settings.HANDLE_WIDTH_DEFAULT);
+    }
+
     private View buildHandleShape(boolean right) {
-        int w = dp(14);
+        // Sichtbare Breite aus den Einstellungen; Spitzen hoechstens ein Drittel
+        // der Grifflaenge hoch, damit der Mittelteil bei breiten Griffen bleibt.
+        // Visible width from settings; tips at most a third of the handle
+        // length tall so the middle part survives with wide handles.
+        int w = dp(Settings.handleWidth(this));
+        int tipH = Math.min(w, dp(Settings.handleHeight(this)) / 3);
         LinearLayout handle = new LinearLayout(this);
         handle.setOrientation(LinearLayout.VERTICAL);
         handle.setElevation(dp(3));
 
         View top = new View(this);
         top.setBackgroundResource(R.drawable.handle_tip);
-        top.setLayoutParams(new LinearLayout.LayoutParams(w, w));
+        top.setLayoutParams(new LinearLayout.LayoutParams(w, tipH));
         handle.addView(top);
 
         FrameLayout middle = new FrameLayout(this);
@@ -162,7 +177,9 @@ public class EdgeService extends Service {
         middle.setLayoutParams(new LinearLayout.LayoutParams(w, 0, 1f));
         ImageView dots = new ImageView(this);
         dots.setImageResource(R.drawable.ic_handle_dots);
-        FrameLayout.LayoutParams dotsLp = new FrameLayout.LayoutParams(dp(4), dp(16));
+        // Punkte bei sehr schmalen Griffen mitverkleinern / shrink dots on very narrow handles
+        FrameLayout.LayoutParams dotsLp = new FrameLayout.LayoutParams(
+                Math.max(dp(2), Math.min(dp(4), w / 3)), dp(16));
         dotsLp.gravity = Gravity.CENTER;
         middle.addView(dots, dotsLp);
         handle.addView(middle);
@@ -170,11 +187,19 @@ public class EdgeService extends Service {
         View bottom = new View(this);
         bottom.setBackgroundResource(R.drawable.handle_tip);
         bottom.setScaleY(-1f);
-        bottom.setLayoutParams(new LinearLayout.LayoutParams(w, w));
+        bottom.setLayoutParams(new LinearLayout.LayoutParams(w, tipH));
         handle.addView(bottom);
 
-        if (!right) handle.setScaleX(-1f);
-        return handle;
+        // Huelle in Beruehrbreite, sichtbarer Griff am rechten Rand; fuer links
+        // wird die ganze Huelle gespiegelt (Griff landet dann am linken Rand).
+        // Wrapper at touch width, visible handle at its right edge; for the
+        // left side the whole wrapper is mirrored (handle ends up at the left edge).
+        FrameLayout wrap = new FrameLayout(this);
+        FrameLayout.LayoutParams hLp = new FrameLayout.LayoutParams(w, ViewGroup.LayoutParams.MATCH_PARENT);
+        hLp.gravity = Gravity.END;
+        wrap.addView(handle, hLp);
+        if (!right) wrap.setScaleX(-1f);
+        return wrap;
     }
 
     /** Wischen zur Mitte oeffnet. Statisch gehalten, um einen Fehler im

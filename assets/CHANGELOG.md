@@ -4,6 +4,12 @@ Alle nennenswerten Änderungen, neueste zuerst. Vor 0.14 nicht im Detail
 dokumentiert (allerfrüheste Aufbauphase: Grundgerüst, Rand-Griff, erste
 Karten als Platzhalter).
 
+## 1.6.1
+- Neu: Die Breite der Griffleiste am Bildschirmrand ist einstellbar
+  (Einstellungen → Position & Aussehen → „Griffbreite“, 4–48 dp, Vorgabe wie
+  bisher 14 dp). Die berührbare Fläche bleibt auch bei sehr schmalem Griff
+  mindestens so breit wie bisher.
+
 ## 1.6
 - Neu: Der Kalender kann jetzt auch Termine der letzten Tage anzeigen (mit
   GESTERN/VORGESTERN). Standardmäßig ausgeblendet; ein Dreieck oben

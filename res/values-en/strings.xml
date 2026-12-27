@@ -114,6 +114,7 @@
     <string name="side_right">Right ▶</string>
     <string name="slider_handle_pos">Position (handle height)</string>
     <string name="slider_handle_length">Handle length</string>
+    <string name="slider_handle_width">Handle width</string>
     <string name="slider_panel_width">Bar width</string>
     <string name="slider_transparency">Transparency</string>
     <string name="slider_font_scale">Font size (%)</string>

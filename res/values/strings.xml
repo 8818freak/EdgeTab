@@ -114,6 +114,7 @@
     <string name="side_right">Rechts ▶</string>
     <string name="slider_handle_pos">Position (Höhe des Griffs)</string>
     <string name="slider_handle_length">Grifflänge</string>
+    <string name="slider_handle_width">Griffbreite</string>
     <string name="slider_panel_width">Breite der Leiste</string>
     <string name="slider_transparency">Transparenz</string>
     <string name="slider_font_scale">Schriftgröße (%)</string>
